@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width: 1200px; background: #fff; padding: 20px; }
+  #c { background:#fff; display:inline-block; }
+</style>
+</head><body>
+<div id="c"></div>
+<script src="file:///C:/Users/z2138/Desktop/%E5%9B%BE%E4%B9%A6%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F/library-system-analysis/_shared/js/mermaid.min.js"></script>
+<script>
+mermaid.initialize({
+  startOnLoad: false,
+  theme: 'base',
+  themeVariables: {
+    primaryColor: '#E7F4EF',
+    primaryTextColor: '#0A6E52',
+    primaryBorderColor: '#0A6E52',
+    lineColor: '#0D9B74',
+    secondaryColor: '#EAF2F6',
+    tertiaryColor: '#FFFFFF',
+    fontFamily: 'Calibri'
+  }
+});
+mermaid.render('diagram', 'flowchart LR\n  SYS["图书管理系统"]\n  SYS --> M1["图书管理：档案维护 / 批量导入 / 封面 / 上下架"]\n  SYS --> M2["借阅办理：借书 / 还书计费 / 续借"]\n  SYS --> M3["读者管理：建档 / 创建账号 / 借阅历史"]\n  SYS --> M4["预约与通知：排队 / 到号转借 / 站内通知"]\n  SYS --> M5["统计报表：馆藏统计 / 分类分布 / 借阅排行"]\n  SYS --> M6["系统与账号：角色 / 重置密码 / 个人中心"]').then(res => {
+  document.getElementById('c').innerHTML = res.svg;
+  document.getElementById('c').style.padding = '8px';
+  // 给 Edge 信号，表示已渲染
+  document.body.setAttribute('data-rendered', '1');
+}).catch(err => {
+  console.error('mermaid error:', err);
+  document.body.setAttribute('data-error', String(err));
+});
+</script></body></html>

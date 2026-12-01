@@ -1,0 +1,8 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>render</title>
+<script src="file:///C:/Users/z2138/Desktop/%E5%9B%BE%E4%B9%A6%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F/library-system-analysis/_shared/js/mermaid.min.js"></script>
+<style>body{margin:0;background:#fff}svg{max-width:100%;height:auto}</style></head><body>
+<div id="g"></div>
+<script>
+mermaid.initialize({ startOnLoad: false, theme: 'base', themeVariables: { primaryColor: '#0D9B74', primaryTextColor: '#fff', primaryBorderColor: '#0A6E52', lineColor: '#0A6E52', secondaryColor: '#2F6F8F', tertiaryColor: '#E7F4EF', fontFamily: 'Calibri' } });
+mermaid.render('g', '\ufeff\nflowchart TB\n  U["读者 / 馆员 / 超管 浏览器"] -->|"HTTPS"| DNS["tboring.cn 域名与证书"]\n  DNS --> SA["静态资源层 Static Assets"]\n  DNS --> W["应用层 Cloudflare Worker"]\n  W --> AUTH["认证与授权 PBKDF2 + HMAC"]\n  W --> DB[("D1 业务数据库")]\n  W --> KV[("KV 封面存储")]\n  CRON["Cron 定时触发器"] -->|"每日触发"| W\n        \n').then(svg => { document.getElementById('g').innerHTML = svg.svg; });
+</script></body></html>

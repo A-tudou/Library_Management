@@ -1,0 +1,10 @@
+﻿
+flowchart TB
+  U["读者 / 馆员 / 超管 浏览器"] -->|"HTTPS"| DNS["tboring.cn 域名与证书"]
+  DNS --> SA["静态资源层 Static Assets"]
+  DNS --> W["应用层 Cloudflare Worker"]
+  W --> AUTH["认证与授权 PBKDF2 + HMAC"]
+  W --> DB[("D1 业务数据库")]
+  W --> KV[("KV 封面存储")]
+  CRON["Cron 定时触发器"] -->|"每日触发"| W
+        

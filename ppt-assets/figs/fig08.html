@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width: 1200px; background: #fff; padding: 20px; }
+  #c { background:#fff; display:inline-block; }
+</style>
+</head><body>
+<div id="c"></div>
+<script src="file:///C:/Users/z2138/Desktop/%E5%9B%BE%E4%B9%A6%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F/library-system-analysis/_shared/js/mermaid.min.js"></script>
+<script>
+mermaid.initialize({
+  startOnLoad: false,
+  theme: 'base',
+  themeVariables: {
+    primaryColor: '#E7F4EF',
+    primaryTextColor: '#0A6E52',
+    primaryBorderColor: '#0A6E52',
+    lineColor: '#0D9B74',
+    secondaryColor: '#EAF2F6',
+    tertiaryColor: '#FFFFFF',
+    fontFamily: 'Calibri'
+  }
+});
+mermaid.render('diagram', 'flowchart TD\n  R(["读者"])\n  L(["馆员"])\n  P2["2 借阅管理"]\n  P4["4 预约与通知"]\n  D1[("D1 图书")]\n  D3[("D3 借阅")]\n  D4[("D4 预约")]\n  D5[("D5 通知")]\n\n  L -->|"借书、还书、续借"| P2\n  P2 -->|"借阅记录"| D3\n  D3 -->|"在借与逾期"| P2\n  P2 -->|"库存变化"| D1\n  D1 -->|"书籍信息"| P2\n  R -->|"预约、领书"| P4\n  P4 -->|"预约队列"| D4\n  D4 -->|"待领"| P4\n  P4 -->|"通知消息"| D5\n  D5 -->|"提醒"| R').then(res => {
+  document.getElementById('c').innerHTML = res.svg;
+  document.getElementById('c').style.padding = '8px';
+  // 给 Edge 信号，表示已渲染
+  document.body.setAttribute('data-rendered', '1');
+}).catch(err => {
+  console.error('mermaid error:', err);
+  document.body.setAttribute('data-error', String(err));
+});
+</script></body></html>

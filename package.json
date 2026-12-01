@@ -1,0 +1,13 @@
+{
+  "name": "library-system",
+  "version": "1.0.0",
+  "description": "零依赖的图书管理系统：Node.js 原生 HTTP + SQLite，克隆即可运行。",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node server/server.js"
+  },
+  "license": "MIT"
+}

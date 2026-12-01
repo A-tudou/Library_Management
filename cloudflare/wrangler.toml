@@ -1,0 +1,30 @@
+name = "library-system"
+main = "worker/index.js"
+compatibility_date = "2026-10-12"
+
+# 可选：绑定自定义域名；不需要可删除此段
+# routes = [
+#   { pattern = "your-domain.com", custom_domain = true }
+# ]
+
+[assets]
+directory = "./assets"
+binding = "ASSETS"
+not_found_handling = "404-page"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "library-db"
+database_id = "your-d1-database-id"   # 替换为 npx wrangler d1 create 返回的 id
+
+[[kv_namespaces]]
+binding = "COVERS"
+id = "your-kv-namespace-id"           # 替换为 npx wrangler kv namespace create 返回的 id
+
+# ⚠️ TOKEN_SECRET 用于 HMAC 签名会话令牌，请勿硬编码提交到仓库。
+#    部署前执行： npx wrangler secret put TOKEN_SECRET
+#    生成随机密钥： node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+
+# 每天 UTC 01:00（北京 09:00）自动扫描逾期借阅并发送催还提醒
+[triggers]
+crons = ["0 1 * * *"]

@@ -1,0 +1,57 @@
+﻿
+erDiagram
+  READERS ||--o{ BORROWS : "产生"
+  BOOKS ||--o{ BORROWS : "被借阅"
+  READERS ||--o{ RESERVATIONS : "提交"
+  BOOKS ||--o{ RESERVATIONS : "被预约"
+  READERS ||--o| USERS : "绑定账号"
+  USERS ||--o{ NOTIFICATIONS : "接收"
+
+  BOOKS {
+    int id PK
+    string title "书名"
+    string author "作者"
+    string isbn "ISBN"
+    string category "分类"
+    int total "馆藏总册数"
+    int available "可借册数"
+    string cover "封面地址"
+  }
+  READERS {
+    int id PK
+    string name "姓名"
+    string card_no "借书证号"
+    string phone "电话"
+  }
+  BORROWS {
+    int id PK
+    int book_id FK
+    int reader_id FK
+    date borrow_date "借出日期"
+    date due_date "应还日期"
+    date return_date "归还日期"
+    string status "借出中或已归还"
+    real fine "滞纳金"
+  }
+  RESERVATIONS {
+    int id PK
+    int book_id FK
+    int reader_id FK
+    string status "排队或待领"
+    datetime created_at "提交时间"
+  }
+  USERS {
+    int id PK
+    string username "用户名"
+    string password "密码哈希"
+    string role "角色"
+    int reader_id FK "关联读者"
+  }
+  NOTIFICATIONS {
+    int id PK
+    int user_id FK
+    string title "标题"
+    string content "内容"
+    int is_read "是否已读"
+  }
+        

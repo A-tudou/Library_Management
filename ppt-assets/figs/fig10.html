@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width: 1200px; background: #fff; padding: 20px; }
+  #c { background:#fff; display:inline-block; }
+</style>
+</head><body>
+<div id="c"></div>
+<script src="file:///C:/Users/z2138/Desktop/%E5%9B%BE%E4%B9%A6%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F/library-system-analysis/_shared/js/mermaid.min.js"></script>
+<script>
+mermaid.initialize({
+  startOnLoad: false,
+  theme: 'base',
+  themeVariables: {
+    primaryColor: '#E7F4EF',
+    primaryTextColor: '#0A6E52',
+    primaryBorderColor: '#0A6E52',
+    lineColor: '#0D9B74',
+    secondaryColor: '#EAF2F6',
+    tertiaryColor: '#FFFFFF',
+    fontFamily: 'Calibri'
+  }
+});
+mermaid.render('diagram', 'erDiagram\n  READERS ||--o{ BORROWS : "产生"\n  BOOKS ||--o{ BORROWS : "被借阅"\n  READERS ||--o{ RESERVATIONS : "提交"\n  BOOKS ||--o{ RESERVATIONS : "被预约"\n  READERS ||--o| USERS : "绑定账号"\n  USERS ||--o{ NOTIFICATIONS : "接收"\n\n  BOOKS {\n    int id PK\n    string title "书名"\n    string author "作者"\n    string isbn "ISBN"\n    string category "分类"\n    int total "馆藏总册数"\n    int available "可借册数"\n    string cover "封面地址"\n  }\n  READERS {\n    int id PK\n    string name "姓名"\n    string card_no "借书证号"\n    string phone "电话"\n  }\n  BORROWS {\n    int id PK\n    int book_id FK\n    int reader_id FK\n    date borrow_date "借出日期"\n    date due_date "应还日期"\n    date return_date "归还日期"\n    string status "借出中或已归还"\n    real fine "滞纳金"\n  }\n  RESERVATIONS {\n    int id PK\n    int book_id FK\n    int reader_id FK\n    string status "排队或待领"\n    datetime created_at "提交时间"\n  }\n  USERS {\n    int id PK\n    string username "用户名"\n    string password "密码哈希"\n    string role "角色"\n    int reader_id FK "关联读者"\n  }\n  NOTIFICATIONS {\n    int id PK\n    int user_id FK\n    string title "标题"\n    string content "内容"\n    int is_read "是否已读"\n  }').then(res => {
+  document.getElementById('c').innerHTML = res.svg;
+  document.getElementById('c').style.padding = '8px';
+  // 给 Edge 信号，表示已渲染
+  document.body.setAttribute('data-rendered', '1');
+}).catch(err => {
+  console.error('mermaid error:', err);
+  document.body.setAttribute('data-error', String(err));
+});
+</script></body></html>

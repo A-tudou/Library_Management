@@ -1,0 +1,48 @@
+# ---------- 依赖 ----------
+node_modules/
+
+# ---------- 运行时数据库 ----------
+# 注意：server/data.example.sqlite 是提交到仓库的示例库，不被忽略。
+server/data.sqlite
+server/data.sqlite.userbak
+server/data.sqlite-*
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+
+# ---------- 环境变量与密钥 ----------
+.dev.vars
+.env
+.env.local
+.env.*.local
+
+# ---------- Cloudflare Wrangler ----------
+cloudflare/.cache/
+cloudflare/.mf/
+.wrangler/
+
+# ---------- IDE / 编辑器 ----------
+.idea/
+.vscode/
+*.swp
+*~
+
+# ---------- 系统文件 ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------- 个人交付物（课程 PPT / Word / 生成脚本，不随软件开源）----------
+*.pptx
+*.docx
+ppt-build*.js
+ppt-defense-build*.cjs
+cloudflare/build-*.cjs
+
+# ---------- 本地工具缓存 ----------
+.trae-html-share-packages/
+.screenshots/
+
+# ---------- 日志 ----------
+*.log
+npm-debug.log*

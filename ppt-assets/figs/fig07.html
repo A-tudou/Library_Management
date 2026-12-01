@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width: 1200px; background: #fff; padding: 20px; }
+  #c { background:#fff; display:inline-block; }
+</style>
+</head><body>
+<div id="c"></div>
+<script src="file:///C:/Users/z2138/Desktop/%E5%9B%BE%E4%B9%A6%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F/library-system-analysis/_shared/js/mermaid.min.js"></script>
+<script>
+mermaid.initialize({
+  startOnLoad: false,
+  theme: 'base',
+  themeVariables: {
+    primaryColor: '#E7F4EF',
+    primaryTextColor: '#0A6E52',
+    primaryBorderColor: '#0A6E52',
+    lineColor: '#0D9B74',
+    secondaryColor: '#EAF2F6',
+    tertiaryColor: '#FFFFFF',
+    fontFamily: 'Calibri'
+  }
+});
+mermaid.render('diagram', 'flowchart TD\n  R(["读者"]) -->|"登录、检索、预约、领书、续借、资料修改"| P0["P0 图书管理系统"]\n  P0 -->|"图书信息、借阅记录、预约状态、通知"| R\n  L(["馆员 / 管理员"]) -->|"图书档案、读者档案、借还操作、封面文件"| P0\n  P0 -->|"操作结果、逾期清单、统计报表"| L\n  S(["超级管理员"]) -->|"账号、角色、重置密码"| P0\n  P0 -->|"账号列表、治理结果"| S\n  T(["定时触发器"]) -->|"每日触发信号"| P0').then(res => {
+  document.getElementById('c').innerHTML = res.svg;
+  document.getElementById('c').style.padding = '8px';
+  // 给 Edge 信号，表示已渲染
+  document.body.setAttribute('data-rendered', '1');
+}).catch(err => {
+  console.error('mermaid error:', err);
+  document.body.setAttribute('data-error', String(err));
+});
+</script></body></html>
